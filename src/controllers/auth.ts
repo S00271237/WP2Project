@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { AuthService } from '../services/auth';
-
+import { Types } from 'mongoose';
 
 
 
@@ -72,7 +72,6 @@ export class AuthController {
       res.status(200).json({ token });
   };
 
-
     /**
    * @openapi
    * /auth/me:
@@ -100,5 +99,58 @@ getUsers = async (req: Request, res: Response): Promise<void> => {
     res.status(200).json(users);
 };
 
+deleteUser = async (req: Request, res: Response): Promise<void> => {
+  /**
+   * @openapi
+   * /auth/users/{id}:
+   *   delete:
+   *     summary: Delete a user and their angler profile (admin only)
+   *     tags:
+   *       - Auth
+   *     parameters:
+   *       - in: path
+   *         name: id
+   *         required: true
+   *         schema:
+   *           type: string
+   *         description: The ID of the user to delete
+   *     responses:
+   *       200:
+   *         description: User deleted
+   *       400:
+   *         description: Invalid user ID, or trying to delete yourself
+   *       401:
+   *         description: Missing or invalid token
+   *       403:
+   *         description: Admins only
+   *       404:
+   *         description: User not found
+   *       500:
+   *         description: Internal server error
+   */
+  try {
+    const id = String(req.params.id);
+    if (!Types.ObjectId.isValid(id)) {
+      res.status(400).json({ message: 'Invalid user ID' });
+      return;
+    }
+
+    if (id === req.user?.sub) { // use the same id field as in getMyAngler
+      res.status(400).json({ message: 'You cannot delete your own account' });
+      return;
+    }
+
+    const deletedUser = await authService.deleteUser(id);
+    if (!deletedUser) {
+      res.status(404).json({ message: 'User not found' });
+      return;
+    }
+
+    res.status(200).json({ message: 'User deleted' });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: 'Error deleting user' });
+  }
+};
 
 }

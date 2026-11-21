@@ -49,3 +49,11 @@ export const authenticateKey = async (req : Request, res : Response, next : Next
     }
     next();
 };
+
+export const requireAdmin = (req: Request, res: Response, next: NextFunction) => {
+  if (req.user?.role !== 'admin') {
+    res.status(403).json({ message: 'Admins only' });
+    return;
+  }
+  next();
+};

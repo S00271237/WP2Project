@@ -1,5 +1,6 @@
 import argon2 from 'argon2';
 import { UserModel } from '../models/users';
+import { AnglerModel } from '../models/anglers';
 
 import { mongo } from 'mongoose';
 import { UserAlreadyExistsError } from '../utils/apperrors';
@@ -77,6 +78,11 @@ async getUserById(id: string): Promise<PublicUser> {
     return UserModel.find();
 }
 
+async deleteUser(id: string) {
+  await AnglerModel.deleteOne({ user: id });
+  return UserModel.findByIdAndDelete(id);
+}
+
 
     async login(email: string, password: string): Promise<string> {
 
@@ -99,6 +105,8 @@ async getUserById(id: string): Promise<PublicUser> {
 
     return this.createToken({ sub: user._id.toString(), email: user.email, role: user.role });
   }
+
+  
 
 
 }
