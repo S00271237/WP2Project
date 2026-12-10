@@ -37,7 +37,6 @@ export interface AuthTokens {
   refreshToken: string; // long-lived random string, sent as an httpOnly cookie
 }
 
-export const REFRESH_TOKEN_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 
 // OWASP minimum settings for Argon2id: 19 MiB memory, 2 iterations, 1 thread
 const hashOptions = {
@@ -135,7 +134,7 @@ async deleteUser(id: string) {
     await RefreshTokenModel.create({
       tokenHash: this.hashRefreshToken(refreshToken),
       userId: user._id,
-      expiresAt: new Date(Date.now() + 7*24*60*60*1000),
+      expiresAt: new Date(Date.now() + env.refreshTokenExpiresIn), // expires in 7 days
     });
 
     const accessToken = this.createToken({

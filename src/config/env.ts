@@ -9,6 +9,7 @@ const envSchema = z.object({
     MONGODB_URI: z.string().min(1, "MONGODB_URI is required"),
     JWT_SECRET: z.string().min(32, "JWT_SECRET must be at least 32 characters"),
     JWT_EXPIRES_IN: z.string().default("1h"),
+    REFRESH_TOKEN_MS: z.int().positive().default(7 * 24 * 60 * 60 * 1000), // 7 days in milliseconds
 });
 
 const result = envSchema.safeParse(process.env);
@@ -25,4 +26,5 @@ export const env = {
     mongoURI: result.data.MONGODB_URI,
     jwtSecret: result.data.JWT_SECRET,
     jwtExpiresIn: result.data.JWT_EXPIRES_IN,
+    refreshTokenExpiresIn: result.data.REFRESH_TOKEN_MS,
 };
