@@ -155,19 +155,21 @@ export const updateSessionZSchema = z.object({
  */
 
 
-export const catchZSchema = z.object({
-  body: z.object({
+
+// catch fields with no defaults
+const catchFields = z.object({
   species: z.string().trim().min(1),
-  quantity: z.number().int().min(1).default(1),
+  quantity: z.number().int().min(1),
   sizeCm: z.number().min(0).optional(),
   bait: z.string().trim().optional(),
-  }),
 });
 
-export const addCatchZSchema = z.object({
-  body: catchZSchema,
+// Create: quantity defaults to 1 if it isn't sent
+export const catchZSchema = z.object({
+  body: catchFields.extend({ quantity: z.number().int().min(1).default(1) }),
 });
 
+// Update: every field optional, and nothing is filled in with a default
 export const updateCatchZSchema = z.object({
   /**
    * @openapi
@@ -191,7 +193,15 @@ export const updateCatchZSchema = z.object({
    *           type: string
    *           example: Spinner
    */
-  body: catchZSchema.partial(),
+  body: catchFields.partial(),
 });
+
+
+
+export const addCatchZSchema = z.object({
+  body: catchZSchema,
+});
+
+
 
 export const AnglerModel = model<IAngler>('Angler', anglerSchema);
