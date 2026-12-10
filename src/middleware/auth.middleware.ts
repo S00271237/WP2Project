@@ -1,6 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import { AuthService, TokenPayload  } from '../services/auth';
 import { UnauthorizedError } from '../utils/apperrors';
+import { Types } from 'mongoose';
+import { AnglerModel } from '../models/anglers';
 
 
 // Tell TypeScript that Request can now carry the decoded token
@@ -55,5 +57,30 @@ export const requireAdmin = (req: Request, res: Response, next: NextFunction) =>
     res.status(403).json({ message: 'Admins only' });
     return;
   }
+  next();
+};
+
+export const requireAnglerOwner = async (req: Request, res: Response, next: NextFunction) => {
+  const id = String(req.params.anglerId ?? req.params.id);
+
+  if (!Types.ObjectId.isValid(id)) {
+    res.status(400).json({ message: 'Invalid angler ID' });
+    return;
+  }
+
+  const angler = await AnglerModel.findById(id).select('user').lean();
+  if (!angler) {
+    res.status(404).json({ message: 'Angler not found' });
+    return;
+  }
+
+  const isOwner = angler.user.toString() === req.user!.sub;
+  const isAdmin = req.user!.role === 'admin';
+
+  if (!isOwner && !isAdmin) {
+    res.status(403).json({ message: 'You can only access your own angler profile' });
+    return;
+  }
+
   next();
 };
