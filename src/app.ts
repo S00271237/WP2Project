@@ -14,6 +14,7 @@ import authRoutes from './routes/users';
 
 import cors from 'cors';
 import cookieParser from "cookie-parser";
+import { errorHandler } from "./middleware/error.middleware";
 
 
 
@@ -47,5 +48,7 @@ swaggerUi.setup(swaggerSpec)
 
 app.use('/api/v1/anglers', middleware, anglerRoutes);
 app.use('/api/v1/auth', middleware, authRoutes);
+
+app.use(errorHandler);
 
 export { app };
