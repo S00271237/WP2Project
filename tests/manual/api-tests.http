@@ -1,5 +1,4 @@
 @endpoint = http://localhost:3010/api/v1
-@apiKey = test
 
 @email = {{register.request.body.$.email}}
 @password = {{register.request.body.$.password}}
@@ -16,7 +15,6 @@
 # @name register
 POST {{endpoint}}/auth/register HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "name": "john",
@@ -27,7 +25,6 @@ x-api-key: {{apiKey}}
 ### register the same email again (expect 409)
 POST {{endpoint}}/auth/register HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "name": "Dave",
@@ -38,7 +35,6 @@ x-api-key: {{apiKey}}
 ### invalid email (expect 400)
 POST {{endpoint}}/auth/register HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "name": "Dave",
@@ -49,7 +45,6 @@ x-api-key: {{apiKey}}
 ### password too short (expect 400)
 POST {{endpoint}}/auth/register HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "name": "Dave",
@@ -60,7 +55,6 @@ x-api-key: {{apiKey}}
 ### missing password (expect 400)
 POST {{endpoint}}/auth/register HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "name": "Dave",
@@ -70,7 +64,6 @@ x-api-key: {{apiKey}}
 ### missing name (expect 400)
 POST {{endpoint}}/auth/register HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "email": "noname@example.com",
@@ -84,7 +77,6 @@ x-api-key: {{apiKey}}
 # @name login
 POST {{endpoint}}/auth/login HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "email": "{{email}}",
@@ -94,7 +86,6 @@ x-api-key: {{apiKey}}
 ### wrong password (expect 401)
 POST {{endpoint}}/auth/login HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "email": "{{email}}",
@@ -104,7 +95,6 @@ x-api-key: {{apiKey}}
 ### email that does not exist (expect 401)
 POST {{endpoint}}/auth/login HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "email": "nobody@example.com",
@@ -116,21 +106,17 @@ x-api-key: {{apiKey}}
 
 ### who am I
 GET {{endpoint}}/auth/me HTTP/1.1
-x-api-key: {{apiKey}}
 Authorization: Bearer {{accessToken}}
 
 ### get all users
 GET {{endpoint}}/auth/users HTTP/1.1
-x-api-key: {{apiKey}}
 Authorization: Bearer {{accessToken}}
 
 ### no token (expect 401)
 GET {{endpoint}}/auth/me HTTP/1.1
-x-api-key: {{apiKey}}
 
 ### bad token (expect 401)
 GET {{endpoint}}/auth/me HTTP/1.1
-x-api-key: {{apiKey}}
 Authorization: Bearer not.a.real.token
 
 
@@ -140,7 +126,7 @@ Authorization: Bearer not.a.real.token
 # @name createAngler
 POST {{endpoint}}/anglers HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
+Authorization: Bearer {{accessToken}}
 
 {
   "user": "{{userId}}",
@@ -150,7 +136,7 @@ x-api-key: {{apiKey}}
 ### a second angler for the same user
 POST {{endpoint}}/anglers HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
+Authorization: Bearer {{accessToken}}
 
 {
   "user": "{{userId}}",
@@ -160,7 +146,7 @@ x-api-key: {{apiKey}}
 ### name too short (expect 400)
 POST {{endpoint}}/anglers HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
+Authorization: Bearer {{accessToken}}
 
 {
   "user": "{{userId}}",
@@ -170,7 +156,7 @@ x-api-key: {{apiKey}}
 ### missing name (expect 400)
 POST {{endpoint}}/anglers HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
+Authorization: Bearer {{accessToken}}
 
 {
   "user": "{{userId}}"
@@ -179,7 +165,7 @@ x-api-key: {{apiKey}}
 ### invalid user id (expect 400)
 POST {{endpoint}}/anglers HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
+Authorization: Bearer {{accessToken}}
 
 {
   "user": "not-an-id",
@@ -188,24 +174,24 @@ x-api-key: {{apiKey}}
 
 ### get all anglers
 GET {{endpoint}}/anglers HTTP/1.1
-x-api-key: {{apiKey}}
+Authorization: Bearer {{accessToken}}
 
 ### get one angler
 GET {{endpoint}}/anglers/{{anglerId}} HTTP/1.1
-x-api-key: {{apiKey}}
+Authorization: Bearer {{accessToken}}
 
 ### invalid angler id format (expect 400)
 GET {{endpoint}}/anglers/sillyAnglerID HTTP/1.1
-x-api-key: {{apiKey}}
+Authorization: Bearer {{accessToken}}
 
 ### valid id format but no such angler (expect 404)
 GET {{endpoint}}/anglers/000000000000000000000000 HTTP/1.1
-x-api-key: {{apiKey}}
+Authorization: Bearer {{accessToken}}
 
 ### update the angler's name
 PUT {{endpoint}}/anglers/{{anglerId}} HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
+Authorization: Bearer {{accessToken}}
 
 {
   "name": "James"
@@ -214,7 +200,7 @@ x-api-key: {{apiKey}}
 ### name too long (expect 400)
 PUT {{endpoint}}/anglers/{{anglerId}} HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
+Authorization: Bearer {{accessToken}}
 
 {
   "name": "This name is far too long to be accepted by the validation rules set up"
@@ -227,7 +213,6 @@ x-api-key: {{apiKey}}
 # @name addSession
 POST {{endpoint}}/anglers/{{anglerId}}/sessions HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "location": {
@@ -240,7 +225,6 @@ x-api-key: {{apiKey}}
 ### no location (expect 400)
 POST {{endpoint}}/anglers/{{anglerId}}/sessions HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "startTime": "2026-10-04T07:30:00.000Z"
@@ -249,7 +233,6 @@ x-api-key: {{apiKey}}
 ### no start time (expect 400)
 POST {{endpoint}}/anglers/{{anglerId}}/sessions HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "location": {
@@ -261,7 +244,6 @@ x-api-key: {{apiKey}}
 ### angler that does not exist (expect 404)
 POST {{endpoint}}/anglers/000000000000000000000000/sessions HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "location": {
@@ -274,7 +256,6 @@ x-api-key: {{apiKey}}
 ### set the end time
 PUT {{endpoint}}/anglers/{{anglerId}}/sessions/{{sessionId}} HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "endTime": "2026-10-04T12:15:00.000Z"
@@ -283,7 +264,6 @@ x-api-key: {{apiKey}}
 ### end time before the start time (expect 400)
 PUT {{endpoint}}/anglers/{{anglerId}}/sessions/{{sessionId}} HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "endTime": "2026-10-04T06:00:00.000Z"
@@ -292,7 +272,6 @@ x-api-key: {{apiKey}}
 ### change the location
 PUT {{endpoint}}/anglers/{{anglerId}}/sessions/{{sessionId}} HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "location": {
@@ -304,7 +283,6 @@ x-api-key: {{apiKey}}
 ### session that does not exist (expect 404)
 PUT {{endpoint}}/anglers/{{anglerId}}/sessions/000000000000000000000000 HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "endTime": "2026-10-04T12:15:00.000Z"
@@ -317,7 +295,6 @@ x-api-key: {{apiKey}}
 # @name addCatch
 POST {{endpoint}}/anglers/{{anglerId}}/sessions/{{sessionId}}/catches HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "species": "Pike",
@@ -329,7 +306,6 @@ x-api-key: {{apiKey}}
 ### only the species
 POST {{endpoint}}/anglers/{{anglerId}}/sessions/{{sessionId}}/catches HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "species": "Perch"
@@ -338,7 +314,6 @@ x-api-key: {{apiKey}}
 ### no species (expect 400)
 POST {{endpoint}}/anglers/{{anglerId}}/sessions/{{sessionId}}/catches HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "quantity": 2,
@@ -348,7 +323,6 @@ x-api-key: {{apiKey}}
 ### negative size (expect 400)
 POST {{endpoint}}/anglers/{{anglerId}}/sessions/{{sessionId}}/catches HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "species": "Pike",
@@ -358,7 +332,6 @@ x-api-key: {{apiKey}}
 ### session that does not exist (expect 404)
 POST {{endpoint}}/anglers/{{anglerId}}/sessions/000000000000000000000000/catches HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "species": "Pike"
@@ -367,7 +340,6 @@ x-api-key: {{apiKey}}
 ### correct the size of the first catch
 PUT {{endpoint}}/anglers/{{anglerId}}/sessions/{{sessionId}}/catches/{{catchId}} HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "sizeCm": 72
@@ -376,7 +348,6 @@ x-api-key: {{apiKey}}
 ### catch that does not exist (expect 404)
 PUT {{endpoint}}/anglers/{{anglerId}}/sessions/{{sessionId}}/catches/000000000000000000000000 HTTP/1.1
 Content-Type: application/json
-x-api-key: {{apiKey}}
 
 {
   "sizeCm": 72
@@ -384,22 +355,18 @@ x-api-key: {{apiKey}}
 
 ### delete the first catch
 DELETE {{endpoint}}/anglers/{{anglerId}}/sessions/{{sessionId}}/catches/{{catchId}} HTTP/1.1
-x-api-key: {{apiKey}}
 
 ### delete the same catch again (expect 404)
 DELETE {{endpoint}}/anglers/{{anglerId}}/sessions/{{sessionId}}/catches/{{catchId}} HTTP/1.1
-x-api-key: {{apiKey}}
 
 
 # CLEAN UP
 
 ### delete the session
 DELETE {{endpoint}}/anglers/{{anglerId}}/sessions/{{sessionId}} HTTP/1.1
-x-api-key: {{apiKey}}
 
 ### delete the angler with no api key (expect 401)
 DELETE {{endpoint}}/anglers/{{anglerId}} HTTP/1.1
 
 ### delete the angler
 DELETE {{endpoint}}/anglers/{{anglerId}} HTTP/1.1
-x-api-key: {{apiKey}}

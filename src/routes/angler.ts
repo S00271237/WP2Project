@@ -14,6 +14,8 @@ import { authenticateJWT } from '../middleware/auth.middleware';
 const router = Router();
 const anglerController = new AnglerController();
 
+router.use(authenticateJWT); // Apply JWT authentication to all routes in this router
+
 // Angler Profile Routes
 router.get('/', anglerController.getAnglers);
 router.post('/', validate(createAnglerZSchema), anglerController.createAngler);
