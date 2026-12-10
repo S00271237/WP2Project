@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-import { AppError, ValidationError } from "../apperrors/apperrors";
+import { AppError, ValidationError } from "../utils/apperrors";
 
 export const errorHandler = (err: Error, _req: Request, res: Response, _next: NextFunction) => {
   
