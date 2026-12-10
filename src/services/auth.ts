@@ -147,5 +147,27 @@ async deleteUser(id: string) {
     return { accessToken, refreshToken };
   }
 
+    async refresh(refreshToken: string): Promise<AuthTokens> {
+   
+    const stored = await RefreshTokenModel.findOneAndDelete({
+      tokenHash: this.hashRefreshToken(refreshToken),
+    });
+
+    // The TTL index removes expired tokens, but it only runs about once a minute,
+    // so check the date ourselves as well.
+    if (!stored || stored.expiresAt < new Date()) {
+      throw new UnauthorizedError('Invalid or expired refresh token');
+    }
+
+    const user = await UserModel.findById(stored.userId);
+    if (!user) throw new UnauthorizedError('User not found');
+
+    return this.issueTokens(user);
+  }
+
+  async logout(refreshToken: string): Promise<void> {
+    await RefreshTokenModel.deleteOne({ tokenHash: this.hashRefreshToken(refreshToken) });
+  }
+
 
 }
