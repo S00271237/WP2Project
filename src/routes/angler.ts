@@ -10,6 +10,7 @@ import {
 } from '../models/anglers';
 import { validate } from '../middleware/validate.middleware';
 import { authenticateJWT } from '../middleware/auth.middleware';
+import { requireAdmin } from '../middleware/auth.middleware';
 
 const router = Router();
 const anglerController = new AnglerController();
@@ -17,7 +18,7 @@ const anglerController = new AnglerController();
 router.use(authenticateJWT); // Apply JWT authentication to all routes in this router
 
 // Angler Profile Routes
-router.get('/', anglerController.getAnglers);
+router.get('/', requireAdmin, anglerController.getAnglers); // Only admins can get all anglers
 router.post('/', validate(createAnglerZSchema), anglerController.createAngler);
 router.get('/me', authenticateJWT, anglerController.getMyAngler);
 router.get('/:id', anglerController.getAnglerById);

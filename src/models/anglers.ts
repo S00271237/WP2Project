@@ -74,18 +74,13 @@ export const createAnglerZSchema = z.object({
    *     CreateAnglerInput:
    *       type: object
    *       required:
-   *         - user
    *         - name
    *       properties:
-   *         user:
-   *           type: string
-   *           example: 670a1f3c9d1e4b0012a1b001
    *         name:
    *           type: string
    *           example: David
    */
 body: z.object({
-  user: z.string().regex(/^[a-f\d]{24}$/i, 'Invalid user ID'),
   name: z.string().trim().min(2).max(50),
 }),
 });

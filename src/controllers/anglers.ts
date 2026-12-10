@@ -137,7 +137,7 @@ createAngler = async (req: Request, res: Response): Promise<void> => {
  *         description: Successfully created the angler
  *       400:
  *         description: Invalid input data
- *    401:
+ *       401:
  *         description: Missing or invalid token
  *       409:
  *         description: This user already has an angler profile
@@ -146,8 +146,8 @@ createAngler = async (req: Request, res: Response): Promise<void> => {
  */
   try {
     const newAngler = await anglerService.createAngler({
-      ...req.body,
-      user: new Types.ObjectId(req.body.user),
+      name: req.body.name,
+      user: new Types.ObjectId(req.user!.sub),
     });
     res.status(201).json(newAngler);
   } catch (error) {
