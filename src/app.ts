@@ -51,15 +51,4 @@ swaggerUi.setup(swaggerSpec)
 app.use('/api/v1/anglers', middleware, anglerRoutes);
 app.use('/api/v1/auth', middleware, authRoutes);
 
-const startServer = async () => {
-  await connectDB();
-
-  app.listen(port, () => {
-    console.log(`Server running on port ${port}`);
-  });
-
-};
-
-startServer();
-
 export { app };

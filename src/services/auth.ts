@@ -127,7 +127,7 @@ async deleteUser(id: string) {
 
 
     // Creates a new access token + refresh token pair and saves the refresh token.
-  private async issueTokens(user: { _id: Types.ObjectId; email: string; name: string }): Promise<AuthTokens> {
+  private async issueTokens(user: { _id: Types.ObjectId; email: string; name: string,role: 'user' | 'admin' }): Promise<AuthTokens> {
     // 32 random bytes: far too many possibilities to guess
     const refreshToken = crypto.randomBytes(32).toString('base64url');
     
@@ -141,7 +141,7 @@ async deleteUser(id: string) {
       sub: user._id.toString(),
       email: user.email,
       name: user.name,
-      role: 'user', // Assuming the role is 'user' for this example
+      role: user.role,
     });
 
     return { accessToken, refreshToken };
