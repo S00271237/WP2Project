@@ -101,6 +101,24 @@ Content-Type: application/json
   "password": "SecurePassword123"
 }
 
+### normal user tries an admin-only route (expect 403)
+GET {{endpoint}}/auth/users HTTP/1.1
+Authorization: Bearer {{accessToken}}
+
+### log in as admin
+# @name adminLogin
+POST {{endpoint}}/auth/login HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "admin@test.ie",
+  "password": "admin1"
+}
+
+### admin gets all users (expect 200)
+GET {{endpoint}}/auth/users HTTP/1.1
+Authorization: Bearer {{adminLogin.response.body.token}}
+
 
 # AUTH: protected routes
 
