@@ -15,14 +15,14 @@ const options: swaggerJSDoc.Options = {
         ],
         components: {
             securitySchemes: {
-                ApiKeyAuth: {
-                    type: 'apiKey',
-                    in: 'header',
-                    name: 'x-api-key',
+                bearerAuth: {
+                type: 'http',
+                scheme: 'bearer',
+                bearerFormat: 'JWT',
                 },
             },
         },
-        security: [{ ApiKeyAuth: [] }],
+        security: [{ bearerAuth: [] }], // every route needs a token unless it says otherwise
     },
     apis: ['./src/controllers/*.ts', './src/models/*.ts']
 };

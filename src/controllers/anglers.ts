@@ -19,6 +19,8 @@ export class AnglerController {
  *     responses:
  *       200:
  *         description: Successfully retrieved anglers
+ *       401:
+ *         description: Missing or invalid token
  *       500:
  *         description: Internal server error
 */
@@ -51,6 +53,8 @@ getAnglerById = async (req: Request, res: Response): Promise<void> => {
  *         description: Successfully retrieved the angler
  *       400:
  *         description: Invalid angler ID
+ *       401:
+ *         description: Missing or invalid token
  *       404:
  *         description: Angler not found
  *       500:
@@ -133,6 +137,8 @@ createAngler = async (req: Request, res: Response): Promise<void> => {
  *         description: Successfully created the angler
  *       400:
  *         description: Invalid input data
+ *    401:
+ *         description: Missing or invalid token
  *       409:
  *         description: This user already has an angler profile
  *       500:
@@ -180,6 +186,8 @@ updateAngler = async (req: Request, res: Response): Promise<void> => {
  *         description: Successfully updated the angler
  *       400:
  *         description: Invalid input data
+ *       401:
+ *         description: Missing or invalid token
  *       404:
  *         description: Angler not found
  *       500:
@@ -224,6 +232,8 @@ deleteAngler = async (req: Request, res: Response): Promise<void> => {
  *     responses:
  *       200:
  *         description: Successfully deleted the angler
+ *       401:
+ *         description: Missing or invalid token
  *       404:
  *         description: Angler not found
  *       500:
@@ -275,6 +285,8 @@ addSessionToAngler = async (req: Request, res: Response): Promise<void> => {
  *         description: Successfully added the fishing session
  *       400:
  *         description: Invalid input data
+ *       401:
+ *         description: Missing or invalid token
  *       404:
  *         description: Angler not found
  *       500:
@@ -333,6 +345,8 @@ updateSessionInAngler = async (req: Request, res: Response): Promise<void> => {
    *         description: Successfully updated the fishing session
    *       400:
    *         description: Invalid ID, invalid input data, or end time before start time
+   *       401:
+ *         description: Missing or invalid token
    *       404:
    *         description: Angler or session not found
    *       500:
@@ -389,6 +403,8 @@ deleteSessionFromAngler = async (req: Request, res: Response): Promise<void> => 
    *         description: Successfully deleted the fishing session
    *       400:
    *         description: Invalid angler ID or session ID
+   *       401:
+   *         description: Missing or invalid token
    *       404:
    *         description: Angler or session not found
    *       500:
@@ -447,6 +463,8 @@ addCatchToSession = async (req: Request, res: Response): Promise<void> => {
    *         description: Successfully added the catch
    *       400:
    *         description: Invalid ID or invalid input data
+   *       401:
+   *         description: Missing or invalid token
    *       404:
    *         description: Angler or session not found
    *       500:
@@ -511,6 +529,8 @@ updateCatchInSession = async (req: Request, res: Response): Promise<void> => {
    *         description: Successfully updated the catch
    *       400:
    *         description: Invalid ID or invalid input data
+   *       401:
+   *         description: Missing or invalid token
    *       404:
    *         description: Angler, session or catch not found
    *       500:
@@ -579,6 +599,8 @@ deleteCatchFromSession = async (req: Request, res: Response): Promise<void> => {
    *         description: Successfully deleted the catch
    *       400:
    *         description: Invalid angler ID, session ID or catch ID
+   *       401:
+   *         description: Missing or invalid token
    *       404:
    *         description: Angler, session or catch not found
    *       500:

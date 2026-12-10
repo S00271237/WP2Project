@@ -14,6 +14,7 @@ export class AuthController {
  * /auth/register:
  *   post:
  *     summary: Register a new user
+ *     security: []
  *     tags:
  *       - Auth
  *     requestBody:
@@ -46,6 +47,7 @@ export class AuthController {
  * /auth/login:
  *   post:
  *     summary: Log in and receive a JWT
+ *     security: []
  *     tags:
  *       - Auth
  *     requestBody:
@@ -163,6 +165,7 @@ deleteUser = async (req: Request, res: Response): Promise<void> => {
    *   post:
    *     summary: Get a new access token using the refreshToken cookie
    *     description: The refresh token is rotated, so a new cookie is set each time.
+   *     security: []
    *     tags:
    *       - Auth
    *     responses:
@@ -194,6 +197,7 @@ deleteUser = async (req: Request, res: Response): Promise<void> => {
    * /auth/logout:
    *   post:
    *     summary: Log out and revoke the refresh token
+   *     security: []
    *     tags:
    *       - Auth
    *     responses:
