@@ -396,6 +396,52 @@ DELETE {{endpoint}}/anglers/{{anglerId}}/sessions/{{sessionId}}/catches/{{catchI
 Authorization: Bearer {{accessToken}}
 
 
+# OWNERSHIP
+
+### register a second user
+# @name register2
+POST {{endpoint}}/auth/register HTTP/1.1
+Content-Type: application/json
+
+{
+  "name": "Mary",
+  "email": "mary{{$timestamp}}@example.com",
+  "password": "test12"
+}
+
+### log in as the second user
+# @name login2
+POST {{endpoint}}/auth/login HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "{{register2.request.body.$.email}}",
+  "password": "test12"
+}
+
+### second user creates their own angler (expect 201)
+# @name createAngler2
+POST {{endpoint}}/anglers HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{login2.response.body.token}}
+
+{
+  "name": "Mary"
+}
+
+### first user tries to rename the second user's angler (expect 403)
+PUT {{endpoint}}/anglers/{{createAngler2.response.body._id}} HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "name": "Hacked"
+}
+
+### first user tries to delete the second user's angler (expect 403)
+DELETE {{endpoint}}/anglers/{{createAngler2.response.body._id}} HTTP/1.1
+Authorization: Bearer {{accessToken}}
+
 # CLEAN UP
 
 ### delete the session (expect 200)
